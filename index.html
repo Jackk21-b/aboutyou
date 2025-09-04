@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengejar Mimpi</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background: url('https://i.postimg.cc/d1GgCC5g/images-5.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    /* Judul keren */
+    h1 {
+        margin-top: 50px;
+        font-size: 60px;
+        font-weight: bold;
+        background: linear-gradient(90deg, #ff7eb9, #ff65a3, #ff5e81);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    /* Container musik */
+    .audio-container {
+        margin-top: 40px;
+    }
+
+    audio {
+        width: 80%;
+        max-width: 600px;
+        outline: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Lirik horizontal */
+    .lyrics {
+        display: flex;
+        justify-content: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-top: 30px;
+        padding: 10px 20px;
+        background: rgba(0,0,0,0.4);
+        border-radius: 15px;
+        font-size: 20px;
+        white-space: nowrap;
+        scrollbar-width: thin;
+        scrollbar-color: #ff65a3 rgba(0,0,0,0.2);
+    }
+
+    .lyrics div {
+        margin-right: 30px;
+        color: #fff;
+        transition: color 0.3s;
+    }
+
+    .highlight {
+        color: #ffeb3b;
+        font-weight: bold;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    }
+
+    /* Scrollbar cantik */
+    .lyrics::-webkit-scrollbar {
+        height: 8px;
+    }
+    .lyrics::-webkit-scrollbar-thumb {
+        background: #ff65a3;
+        border-radius: 4px;
+    }
+    .lyrics::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.2);
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Mengejar Mimpi</h1>
+
+<div class="audio-container">
+    <audio id="audio" controls>
+        <source src="https://www.dropbox.com/scl/fi/b08n08ehdpf8upz4gzmtz/Mengejar-mimpi_181611003.mp3?rlkey=fktmhi9ym4xw8z22jsw9is3us&st=6lz2n6fj&raw=1" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+    </audio>
+</div>
+
+<div class="lyrics" id="lyrics">
+    <div data-time="0">kini ku lihat lagi</div>
+    <div data-time="4">wajah, yang slalu ku rindu</div>
+    <div data-time="8">meskipun engkau telah pergi</div>
+    <div data-time="12">mungkin tak akan kembali</div>
+    <div data-time="16">aku disini, tetap disini sayangku</div>
+    <div data-time="20">aku masih rindu padamu</div>
+    <div data-time="24">aku masih sayang padamu</div>
+    <div data-time="28">meski kini cintamu bukan aku</div>
+</div>
+
+<script>
+    const audio = document.getElementById('audio');
+    const lines = document.querySelectorAll('#lyrics div');
+
+    audio.addEventListener('timeupdate', () => {
+        const currentTime = audio.currentTime;
+        lines.forEach((line, index) => {
+            const time = parseFloat(line.getAttribute('data-time'));
+            const nextTime = index < lines.length - 1 ? parseFloat(lines[index + 1].getAttribute('data-time')) : Infinity;
+            if(currentTime >= time && currentTime < nextTime){
+                line.classList.add('highlight');
+            } else {
+                line.classList.remove('highlight');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
